@@ -1,41 +1,38 @@
-// Array con las letras del DNI español
-const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+function buscarDNI() {
+  // Letras utilizadas para calcular la letra del DNI
+  const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
 
-// Pedimos una letra al usuario
-let letra = prompt("Introduce una letra de la A a la Z:");
+  // Pedimos la letra al usuario
+  let letraUsuario = document.getElementById("letra").value.toUpperCase();
 
-// Convertimos la letra a mayúscula
-letra = letra.toUpperCase();
+  // Comprobamos que sea una letra válida
+  if (!/^[A-Z]$/.test(letraUsuario)) {
+    alert("Introduce una letra de la A a la Z");
+    return;
+  }
 
-// Array donde guardaremos los DNIs encontrados
-let dnis = [];
+  // Creamos un array vacío
+  let dnis = [];
 
-// Comprobamos que se ha introducido una letra válida
-if (/^[A-Z]$/.test(letra)) {
-  // Recorremos los números desde 001 hasta 999
+  // Recorremos los números del 001 al 999
   for (let i = 1; i <= 999; i++) {
     // Calculamos la letra correspondiente al DNI
     let letraDNI = letras[i % 23];
 
     // Comprobamos si coincide con la letra introducida
-    if (letraDNI === letra) {
-      // Añadimos el DNI al array con formato de tres cifras
-      let dni = i.toString().padStart(3, "0") + letra;
-
-      dnis.push(dni);
+    if (letraDNI === letraUsuario) {
+      // Añadimos el DNI al array
+      dnis.push(i.toString().padStart(3, "0"));
     }
   }
 
-  // Mostramos los resultados
-  alert(
+  // Mostramos el resultado
+  document.getElementById("resultado").innerHTML =
     "La letra " +
-      letra +
-      " aparece en " +
-      dnis.length +
-      " DNIs.\n\n" +
-      "Listado de DNIs:\n" +
-      dnis.join(", "),
-  );
-} else {
-  alert("Debes introducir una única letra de la A a la Z.");
+    letraUsuario +
+    " aparece en " +
+    dnis.length +
+    " DNIs.<br><br>" +
+    "Listado de DNIs:<br>" +
+    dnis.join(", ");
 }

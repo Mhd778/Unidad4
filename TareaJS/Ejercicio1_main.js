@@ -1,66 +1,63 @@
-/* eslint-disable no-fallthrough */
-/* eslint-disable no-case-declarations */
-
 import {
   mostrarNumero,
   mostrarPaises,
-  mostrarInverso,
-  mostrarOrdenados,
+  MostrarOrdenInverso,
+  mostrarOrdenAlfabetico,
   anadirPrincipio,
   anadirFinal,
-  borrarPrincipio,
-  borrarFinal,
+  eliminarPrincipio,
+  eliminarFinal,
   consultarPosicion,
   consultarNombre,
 } from "./Ejercicio1.js";
 
 //array de paises
-let paises = ["España", "Francia", "Italia", "Alemania", "Portugal"];
-let opcion;
 
+let paises = ["España", "Francia", "Belgica", "Portugal", "Alemania", "Italia"];
+let opcion;
 do {
   opcion = prompt(
-    "Gestion de paises:\n\n" +
-      "1. Mostrar numero de paises\n" +
-      "2. Mostrar los paises\n" +
-      "3. Añadir el pais\n" +
-      "4. Eliminar el pais\n" +
-      "5. Consultar paises\n" +
+    "Gestion de paises: \n\n " +
+      "1. Mostrar el numero de paises\n" +
+      "2. Mostrar listado de paises\n" +
+      "3. Añadir un pais\n" +
+      "4. Borrar un pais\n" +
+      "5. Consultar un pais\n" +
       "0. Salir",
   );
 
   switch (opcion) {
     case "1":
       mostrarNumero(paises);
-      break;
     case "2":
       let orden = prompt(
-        "¿Como quieres mostrar los paises?\n\n" +
-          "1. Orden original\n" +
-          "2. Orden Inverso\n" +
-          "3. Orden Alfabético",
+        "En que orden quieres mostrar los Paises:\n\n" +
+          "1. Orden Original\n" +
+          "2. Orden Alfabetico\n" +
+          "3. Orden Inverso",
       );
 
       switch (orden) {
         case "1":
-          mostrarPaises(paises);
+          alert("Paises en orden Original: " + mostrarPaises(paises));
           break;
         case "2":
-          mostrarInverso(paises);
+          alert(
+            "Paises en orden alfabetico: " + mostrarOrdenAlfabetico(paises),
+          );
           break;
         case "3":
-          mostrarOrdenados(paises);
+          alert("Paises en orden Inverso: " + MostrarOrdenInverso(paises));
           break;
         default:
-          alert("Opcion no valida");
-          break;
+          alert("Opcion No valida.");
       }
-
+      break;
     case "3":
       let anadir = prompt(
-        "¿Donde quieres añadir el pais al principio o al final?\n" +
-          "1. Añadir al principio\n" +
-          "2. Añadir al final",
+        "¿Donde quieres añadir el pais?\n\n" +
+          "1. Al principio.\n" +
+          "2. al final",
       );
 
       if (anadir === "1") {
@@ -68,48 +65,46 @@ do {
       } else if (anadir === "2") {
         anadirFinal(paises);
       } else {
-        alert("Opcion no valida");
+        alert("Opcion No valida.");
       }
       break;
 
     case "4":
-      let eliminar = prompt(
-        "¿Que pais quieres eliminar al principio o al final ?\n" +
-          "1. Eliminar al principio\n" +
-          "2. Eliminar al final",
+      let borrar = prompt(
+        "¿Que Pais quieres borrar?\n\n" +
+          "1. Borrar al principio\n" +
+          "2. Borrar al final",
       );
 
-      if (eliminar === "1") {
-        borrarPrincipio(paises);
-      } else if (eliminar === "2") {
-        borrarFinal(paises);
+      if (borrar === "1") {
+        eliminarPrincipio(paises);
+      } else if (borrar === "2") {
+        eliminarFinal(paises);
       } else {
-        alert("Opción no válida.");
+        alert("Opcion No valida");
       }
       break;
 
     case "5":
       let consulta = prompt(
-        "¿Que quieres consulatr el pais?\n" +
-          "1. Por posicion\n" +
-          "2. Por nombre",
+        "¿COnsultar por nombre o por posicion?\n\n" +
+          "1. Por nombre.\n" +
+          "2. Por posicion.",
       );
 
       if (consulta === "1") {
-        consultarPosicion(paises);
+        alert("Por nombre: " + consultarNombre(paises));
       } else if (consulta === "2") {
-        consultarNombre(paises);
-      } else {
-        alert("Opción no válida.");
+        alert("Por posicion: " + consultarPosicion(paises));
       }
       break;
 
     case "0":
-      alert("Hasta pronto.");
+      alert("Hasta Pronto.");
       break;
     default:
       if (opcion !== null) {
-        alert("Opcion No valida");
+        alert("Opcion no es valida");
       }
   }
-} while (opcion !== "0" && opcion !== null);
+} while (opcion !== null && opcion !== "0");
